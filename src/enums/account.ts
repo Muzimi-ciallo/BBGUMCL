@@ -1,0 +1,35 @@
+export enum PlayerType {
+  Microsoft = "microsoft",
+}
+
+export enum PresetRole {
+  Steve = "steve",
+  Alex = "alex",
+}
+
+export enum SkinModel {
+  Default = "default",
+  Slim = "slim",
+}
+
+export enum TextureType {
+  Skin = "SKIN",
+  Cape = "CAPE",
+}
+
+export enum MicrosoftFriendPresenceStatus {
+  Online = "ONLINE",
+  PlayingOffline = "PLAYING_OFFLINE",
+  PlayingRealms = "PLAYING_REALMS",
+  PlayingServer = "PLAYING_SERVER",
+  PlayingHostedServer = "PLAYING_HOSTED_SERVER",
+  Offline = "OFFLINE",
+}
+
+export enum MicrosoftFriendAction {
+  Add = "add",
+  Remove = "remove",
+  Accept = "accept",
+  Decline = "decline",
+  Revoke = "revoke",
+}
