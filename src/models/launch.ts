@@ -12,6 +12,5 @@ export interface LaunchingState {
   clientInfo: any;
   assetIndex: any;
   selectedPlayer?: PlayerInfo;
-  authServerMeta: string;
   pid: number;
 }

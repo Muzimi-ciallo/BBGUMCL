@@ -82,14 +82,7 @@
   },
   "AccountsPage": {
     "button": {
-      "addPlayer": "Add Player",
-      "add3rdPartyServer": "Add auth server",
-      "sourceHomepage": "View Homepage",
-      "deleteServer": "Delete Auth Server",
-      "importFromOtherLaunchers": "Import"
-    },
-    "playerTypeList": {
-      "all": "All Source"
+      "addPlayer": "Add Player"
     },
     "viewTypeList": {
       "grid": "Grid View",
@@ -966,7 +959,7 @@
       "gameLogs": "Game Logs",
       "help": "Help"
     },
-    "bottomAlert": "Export and send the crash report instead of a screenshot of this page for help.",
+    "bottomAlert": "The ZIP contains game logs and version details. Check it for personal information before sharing.",
     "helpUrl": "https://mc.sjtu.cn/sjmcl/en/docs/user-group.html",
     "crashDetails": {
       "title": "Crash Details",
@@ -1052,12 +1045,7 @@
   },
   "General": {
     "add": "Add",
-    "alert": {
-      "noFullLogin": {
-        "title": "This Feature is Not Available Currently",
-        "description": "Please log in with your Microsoft account before accessing this feature."
-      }
-    },
+    "alert": {},
     "browse": "Browse",
     "cancel": "Cancel",
     "close": "Close",
@@ -1836,7 +1824,6 @@
       "forge": "Forge",
       "fabric": "Fabric",
       "neoforge": "NeoForge",
-      "authlibInjector": "Authlib Injector",
       "github": "GitHub",
       "sjmclapi": "SJMC Launcher API"
     }
@@ -1844,7 +1831,6 @@
   "PlayerMenu": {
     "label": {
       "friends": "Friends",
-      "manageSkin": "Manage Skin",
       "viewSkin": "View Skin",
       "delete": "Delete",
       "copyUUID": "Copy UUID"
@@ -2321,10 +2307,8 @@
           "title": "Failed to add player",
           "description": {
             "DUPLICATE": "Player already exists",
-            "FULL_LOGIN_UNAVAILABLE": "Please log in with your Microsoft account before accessing this feature.",
             "NETWORK_ERROR": "Unable to connect to the server",
             "PARSE_ERROR": "The server returned data in an incorrect format",
-            "NOT_FOUND": "The authentication server does not exist",
             "CANCELLED": "OAuth login cancelled",
             "INVALID": "Unable to verify your Microsoft account or game license. Sign in again.",
             "NO_MINECRAFT_PROFILE": "No Minecraft profile found",

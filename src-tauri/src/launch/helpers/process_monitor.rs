@@ -26,6 +26,7 @@ const POLLING_OPERATION_INTERVAL_MS: u64 = 2000;
 struct OutputPipe<T: Read + Send + 'static> {
   app: AppHandle,
   out: T,
+  access_token: Arc<str>,
   label: String,
   start_time: Arc<Mutex<Option<Instant>>>,
   log_file: Arc<Mutex<File>>,
@@ -39,6 +40,7 @@ impl<T: Read + Send + 'static> OutputPipe<T> {
     thread::spawn(move || {
       let reader = BufReader::new(self.out);
       for line in reader.lines().map_while(Result::ok) {
+        let line = super::log_parser::sanitize_line(&line, &self.access_token);
         if self.display_log_window {
           let _ = self
             .app
@@ -87,6 +89,7 @@ pub async fn monitor_process(
   app: AppHandle,
   id: u64,
   mut child: Child,
+  access_token: Arc<str>,
   instance_id: String,
   display_log_window: bool,
   custom_title: &str,
@@ -127,6 +130,7 @@ pub async fn monitor_process(
       app: app.clone(),
       label: label.clone(),
       out,
+      access_token: access_token.clone(),
       start_time: start_time.clone(),
       log_file: log_file.clone(),
       display_log_window,
@@ -142,6 +146,7 @@ pub async fn monitor_process(
       app: app.clone(),
       label: label.clone(),
       out,
+      access_token: access_token.clone(),
       start_time: start_time.clone(),
       log_file: log_file.clone(),
       display_log_window,

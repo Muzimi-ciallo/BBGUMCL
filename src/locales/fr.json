@@ -82,14 +82,7 @@
   },
   "AccountsPage": {
     "button": {
-      "addPlayer": "Ajouter un joueur",
-      "add3rdPartyServer": "Ajouter un serveur d'authentification",
-      "sourceHomepage": "Visiter la page d'accueil",
-      "deleteServer": "Supprimer ce serveur",
-      "importFromOtherLaunchers": "Importer depuis d'autres launchers"
-    },
-    "playerTypeList": {
-      "all": "Les sources"
+      "addPlayer": "Ajouter un joueur"
     },
     "viewTypeList": {
       "grid": "Vue en grille",
@@ -966,7 +959,7 @@
       "gameLogs": "Journaux du jeu",
       "help": "Aide"
     },
-    "bottomAlert": "Pour obtenir de l'aide, veuillez exporter et envoyer le rapport de crash, et non une capture d'écran de cette fenêtre.",
+    "bottomAlert": "Le ZIP contient le journal du jeu et les versions. Vérifiez les données personnelles avant de le partager.",
     "helpUrl": "https://mc.sjtu.cn/sjmcl/en/docs/user-group.html",
     "crashDetails": {
       "title": "Détails du crash",
@@ -1052,12 +1045,7 @@
   },
   "General": {
     "add": "Ajouter",
-    "alert": {
-      "noFullLogin": {
-        "title": "Fonction actuelle n'est pas disponible",
-        "description": "Veuillez utiliser cette fonction avant de vous connecter à votre compte microsoft."
-      }
-    },
+    "alert": {},
     "browse": "Parcourir",
     "cancel": "Annuler",
     "close": "Fermer",
@@ -1836,7 +1824,6 @@
       "forge": "Forge",
       "fabric": "Fabric",
       "neoforge": "NeoForge",
-      "authlibInjector": "Authlib Injector",
       "github": "GitHub",
       "sjmclapi": "API du lanceur SJMC"
     }
@@ -1844,7 +1831,6 @@
   "PlayerMenu": {
     "label": {
       "friends": "Amis",
-      "manageSkin": "Gérer les skins",
       "viewSkin": "Voir le skin",
       "delete": "Supprimer ce joueur",
       "copyUUID": "Copier l'UUID"
@@ -2321,10 +2307,8 @@
           "title": "Échec de l'ajout du joueur",
           "description": {
             "DUPLICATE": "Le joueur existe déjà",
-            "FULL_LOGIN_UNAVAILABLE": "Veuillez vous connecter avec votre compte Microsoft avant d'accéder à cette fonctionnalité.",
             "NETWORK_ERROR": "Impossible de se connecter au serveur d'authentification",
             "PARSE_ERROR": "Format de données du serveur incorrect",
-            "NOT_FOUND": "Serveur d'authentification introuvable",
             "CANCELLED": "Annulé",
             "INVALID": "Unable to verify your Microsoft account or game license. Sign in again.",
             "NO_MINECRAFT_PROFILE": "Personnage non trouvé. Veuillez vérifier si vous avez acheté Minecraft et créé un personnage.",

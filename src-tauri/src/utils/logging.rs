@@ -33,16 +33,6 @@ pub fn get_launcher_logs_folder(app: &AppHandle) -> PathBuf {
   folder
 }
 
-// the path to the current launcher log file
-pub fn get_launcher_log_path(app: AppHandle) -> PathBuf {
-  let folder = get_launcher_logs_folder(&app);
-  PathBuf::from(format!(
-    "{}/{}.log",
-    folder.to_str().unwrap(),
-    *LOG_FILENAME
-  ))
-}
-
 pub fn setup_with_app(app: AppHandle) -> BGUMCLResult<()> {
   let is_dev = cfg!(debug_assertions);
   let folder = get_launcher_logs_folder(&app);

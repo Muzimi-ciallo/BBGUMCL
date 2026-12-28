@@ -138,7 +138,7 @@ impl PartialEq for PlayerInfo {
 impl Eq for PlayerInfo {}
 
 #[derive(Deserialize)]
-// received from auth server, do not need camel case
+// Microsoft device authorization uses snake_case fields.
 pub struct DeviceAuthResponse {
   pub device_code: String,
   pub user_code: String,

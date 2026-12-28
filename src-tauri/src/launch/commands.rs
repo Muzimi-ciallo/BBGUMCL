@@ -1,7 +1,6 @@
 use sjmcl_types::error::BGUMCLResult;
 use sjmcl_types::storage::load_json_async;
 use std::collections::HashMap;
-use std::fs;
 use std::io::BufReader;
 use std::io::prelude::*;
 use std::path::PathBuf;
@@ -20,9 +19,7 @@ use crate::account::models::PlayerType;
 use crate::instance::helpers::client_json::{McClientInfo, replace_native_libraries};
 use crate::instance::helpers::misc::{get_instance_game_config, get_instance_subdir_paths};
 use crate::instance::models::misc::{Instance, InstanceError, InstanceSubdirType, ModLoaderStatus};
-use crate::launch::helpers::command_generator::{
-  LaunchCommand, export_full_launch_command, generate_launch_command,
-};
+use crate::launch::helpers::command_generator::{LaunchCommand, generate_launch_command};
 use crate::launch::helpers::file_validator::{
   extract_native_libraries, get_invalid_assets, get_invalid_library_files, prepare_legacy_assets,
 };
@@ -30,7 +27,7 @@ use crate::launch::helpers::graphics_handler::{
   build_graphics_environment_variables, parse_environment_variables,
 };
 use crate::launch::helpers::jre_selector::select_java_runtime;
-use crate::launch::helpers::log_parser::parse_crash_report_path_from_log;
+use crate::launch::helpers::log_parser::{sanitize_line, write_diagnostics};
 use crate::launch::helpers::misc::get_separator;
 use crate::launch::helpers::process_monitor::{
   kill_process, monitor_process, set_process_priority,
@@ -40,8 +37,6 @@ use crate::launcher_config::helpers::java::refresh_and_update_javas;
 use crate::launcher_config::models::{FileValidatePolicy, LauncherConfig, LauncherVisiablity};
 use crate::resource::helpers::misc::get_source_priority_list;
 use crate::tasks::commands::schedule_progressive_task_group;
-use crate::utils::fs::create_zip_from_dirs;
-use crate::utils::logging::get_launcher_log_path;
 use crate::utils::shell::{execute_command_line, split_command_line};
 use crate::utils::window::create_webview_window;
 
@@ -314,9 +309,6 @@ pub async fn launch_game(
     Command::new(&selected_java.exec_path)
   };
 
-  let full_cmd = export_full_launch_command(&class_paths, &cmd_args, &selected_java.exec_path)
-    .replace(&secret, "***");
-
   let precall_cmd = game_config.advanced.custom_commands.precall_command.clone();
   if !precall_cmd.trim().is_empty() {
     let _ = execute_command_line(&precall_cmd);
@@ -355,7 +347,6 @@ pub async fn launch_game(
       .last_mut()
       .ok_or(LaunchError::LaunchingStateNotFound)?;
     launching.pid = pid;
-    launching.full_command = full_cmd;
   }
 
   // wait for the game window, create log window if needed
@@ -364,6 +355,7 @@ pub async fn launch_game(
     app.clone(),
     id,
     child,
+    secret.into(),
     instance_id,
     game_config.display_game_log,
     &game_config.game_window.custom_title,
@@ -431,6 +423,7 @@ pub fn retrieve_game_log(app: AppHandle, launching_id: u64) -> BGUMCLResult<Vec<
     BufReader::new(std::fs::OpenOptions::new().read(true).open(log_file_dir)?)
       .lines()
       .map_while(Result::ok)
+      .map(|line| sanitize_line(&line, ""))
       .collect(),
   )
 }
@@ -461,46 +454,36 @@ pub fn export_game_crash_info(
     BaseDirectory::AppLog,
   )?;
 
-  // crash report
-  let crash_report_path =
-    parse_crash_report_path_from_log(&game_log_path).filter(|path| path.exists());
-
-  // version json and bbgumcl instance config
-  let launching_queue = launching_queue_state.lock()?;
-  let launching = launching_queue
-    .iter()
-    .find(|l| l.id == launching_id)
-    .ok_or(LaunchError::LaunchingStateNotFound)?;
-  let version_info_path = launching
-    .selected_instance
-    .version_path
-    .join(format!("{}.json", launching.selected_instance.name));
-  let version_config_path = launching.selected_instance.get_json_cfg_path();
-
-  // full launch script
-  let launch_script_path = app.path().resolve::<PathBuf>(
-    if cfg!(target_os = "windows") {
-      "launch.bat".into()
-    } else {
-      "launch.sh".into()
-    },
-    BaseDirectory::Temp,
+  let summary = {
+    let queue = launching_queue_state.lock()?;
+    let state = queue
+      .iter()
+      .find(|l| l.id == launching_id)
+      .ok_or(LaunchError::LaunchingStateNotFound)?;
+    serde_json::json!({
+      "launcher": env!("CARGO_PKG_VERSION"),
+      "minecraft": state.selected_instance.version,
+      "loader": state.selected_instance.mod_loader.loader_type,
+      "loaderVersion": state.selected_instance.mod_loader.version,
+      "javaMajor": state.selected_java.major_version,
+      "os": std::env::consts::OS,
+      "arch": std::env::consts::ARCH,
+    })
+  };
+  let source = std::fs::File::open(game_log_path)?;
+  let target = PathBuf::from(&save_path);
+  if !target
+    .extension()
+    .is_some_and(|ext| ext.eq_ignore_ascii_case("zip"))
+  {
+    return Err(
+      std::io::Error::new(std::io::ErrorKind::InvalidInput, "Expected a ZIP file").into(),
+    );
+  }
+  write_diagnostics(
+    BufReader::new(source),
+    std::fs::File::create(target)?,
+    &summary,
   )?;
-  fs::write(&launch_script_path, &launching.full_command)?;
-
-  // launcher log
-  let launcher_log_path = get_launcher_log_path(app.clone());
-
-  let zip_file_path = PathBuf::from(save_path);
-
-  let mut paths_to_zip = vec![
-    game_log_path,
-    version_info_path,
-    version_config_path,
-    launch_script_path,
-    launcher_log_path,
-  ];
-
-  paths_to_zip.extend(crash_report_path);
-  create_zip_from_dirs(paths_to_zip, zip_file_path.clone())
+  Ok(save_path)
 }

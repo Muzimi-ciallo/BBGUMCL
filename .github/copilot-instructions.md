@@ -186,7 +186,7 @@ pnpm tauri build
 - **Entry Point**: `src-tauri/src/main.rs` → `src-tauri/src/lib.rs`
 - **Command Architecture**: Tauri commands exposed to frontend via `tauri::generate_handler![]`
 - **Core Modules**:
-  - `account`: Microsoft OAuth, 3rd-party auth, offline accounts
+  - `account`: Microsoft device authorization, Xbox Live, Java entitlement and profile checks
   - `discover`: Discovery and exploration features
   - `instance`: Game instance and mod management
   - `launch`: Game launching and process management

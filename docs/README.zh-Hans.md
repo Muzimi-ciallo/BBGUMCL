@@ -1,21 +1,25 @@
-# BBGUMCL
+# BBGUMCL 使用指南
 
-BBGUMCL 是基于 [SJMCL](https://github.com/UNIkeEN/SJMCL) 和 [BGUMCL 1.4.11](https://github.com/Muzimi-ciallo/BGUMCL/tree/v1.4.11) 开发的独立第三方启动器。它并非 Minecraft 官方产品，未经 Mojang 或 Microsoft 批准，也与其没有隶属关系。
+[返回首页](../README.md) · [下载 Windows x64 便携版](https://github.com/Muzimi-ciallo/BBGUMCL/releases/latest) · [常见问题反馈](https://github.com/Muzimi-ciallo/BBGUMCL/issues)
 
-## 当前状态
+## 安装与更新
 
-1.5.0 为源码预览版，未内置 Microsoft 应用 ID，默认禁止登录和游戏启动。可管理实例、Java、存档和模组，导入整合包，使用下载管理及文件完整性检查。下载源的可用性取决于网络和服务授权。
+将 EXE 保存到一个独立、允许写入的文件夹。首次运行会在程序旁创建配置和游戏目录。Windows 需要 WebView2 运行环境。手动更新时，先退出启动器，再把新版 EXE 放入原目录。保留配置文件和游戏目录。
 
-## 账户与启动
+可在 PowerShell 中运行 `Get-FileHash .\BBGUMCL_1.5.0_windows_x86_64_portable.exe`，与发布页的 SHA256SUMS.txt 对照。
 
-配置专用且获准的应用 ID 后，用户通过系统浏览器访问 Microsoft 授权页面。请只在官方页面输入本人发起登录时显示的代码，不要与他人共享。启动器不接收密码。后台通过 Xbox Live、XSTS 和 Minecraft 服务取得登录信息，检查 Java 版权益和官方玩家档案。
+## 导入和修复整合包
 
-每次启动都需联网核对有效权益及 UUID，快捷启动同样适用。无法确认时阻止启动。部分未返回可识别权益的订阅账户也可能被拒绝。已移除离线账户、第三方认证、外部账户导入和认证注入器。仅展示官方档案中的皮肤与披风。
+1. 在启动器中选择目标游戏目录，进入实例管理，选择导入整合包。
+2. 选择 ZIP 或 MRPACK，在下载列表中查看进度。重复导入时可复用同一目录下其他实例中经校验的相同文件。
+3. 如果模组缺失，打开实例概览中的完整性检查，选择原整合包并勾选需要补齐的文件。修复前建议备份存档。
 
-## 数据与隔离
+## 登录与启动
 
-本机保存档案、皮肤、配置与日志。会话令牌仅保留在内存中，游戏进程会收到启动令牌。重启后需重新登录。启动器向 SJMCL 统计服务发送带 BBGUMCL 前缀的版本、操作系统和程序 SHA-256。下载、更新、区域检测与可选集成功能会访问相应网络服务。
+添加 Microsoft 账户，按提示在浏览器完成授权。登录需要能访问 Microsoft、Xbox 和 Minecraft 服务。设备代码可用不代表 Minecraft 服务已开放。若登录失败，可先管理实例和资源。请勿将验证码、账户文件或未检查的日志发到公开讨论区。
 
-便携版默认使用程序旁的 `.bbgumcl/.minecraft`，同时可列出系统官方游戏目录。手动选择同一个游戏目录时，实例文件仍会共享。默认 MCP 端口为 18980。更新指向本仓库，原项目不会被自动升级到 BBGUMCL。
+从 BGUMCL 切换时，BBGUMCL 不会迁移旧账户。默认便携游戏目录为 `.bbgumcl/.minecraft`。如果手动选择已有的游戏目录，两个启动器将共享其中的游戏文件，请勿同时修改同一实例。
 
-[构建与配置](../README.md#development) · [问题反馈](https://github.com/Muzimi-ciallo/BBGUMCL/issues) · [GPLv3](../LICENSE) · [附加许可](../LICENSE.EXTRA)
+[账户与隐私](privacy.md) · [构建指南](build.md)
+
+BBGUMCL 基于 [SJMCL](https://github.com/UNIkeEN/SJMCL) 和 BGUMCL 开发。本项目并非 Minecraft 官方产品，未经 Mojang 或 Microsoft 批准，也与其没有隶属关系。

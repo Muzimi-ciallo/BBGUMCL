@@ -15,7 +15,9 @@ use zip::ZipArchive;
 
 use crate::instance::helpers::modpack::import::{ModpackManifest, ModpackMetaInfo};
 use crate::instance::models::misc::{InstanceError, ModLoader, ModLoaderType};
-use crate::resource::helpers::curseforge::misc::{CURSEFORGE_API_KEY, CurseForgeProject};
+use crate::resource::helpers::curseforge::misc::{
+  CURSEFORGE_API_KEY, CurseForgeProject, is_curseforge_authenticated_url,
+};
 use crate::resource::models::OtherResourceSource;
 use crate::tasks::PTaskParam;
 use crate::tasks::download::DownloadParam;
@@ -37,9 +39,13 @@ async fn fetch_curseforge_json<T: DeserializeOwned>(
   let mut saw_parse_error = false;
   for candidate in candidates {
     for attempt in 0..CURSEFORGE_METADATA_RETRIES {
-      let response = match client
-        .get(&candidate)
-        .header("x-api-key", CURSEFORGE_API_KEY.as_str())
+      let mut request = client.get(&candidate);
+      if url::Url::parse(&candidate).is_ok_and(|u| is_curseforge_authenticated_url(&u))
+        && !CURSEFORGE_API_KEY.is_empty()
+      {
+        request = request.header("x-api-key", CURSEFORGE_API_KEY.as_str());
+      }
+      let response = match request
         .header("accept", "application/json")
         .header("accept-encoding", "identity")
         .send()

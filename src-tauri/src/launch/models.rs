@@ -36,7 +36,6 @@ pub struct LaunchingState {
   #[serde(skip)]
   pub selected_player: Option<PlayerInfo>,
 
-  pub full_command: String, // for export and debug
   #[default = 0] // default means not set yet
   pub pid: u32,
 }

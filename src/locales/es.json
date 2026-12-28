@@ -82,14 +82,7 @@
   },
   "AccountsPage": {
     "button": {
-      "addPlayer": "Agregar Jugador",
-      "add3rdPartyServer": "Agregar servidor de autenticación",
-      "sourceHomepage": "Ver Página Principal",
-      "deleteServer": "Eliminar Servidor de Autenticación",
-      "importFromOtherLaunchers": "Importar"
-    },
-    "playerTypeList": {
-      "all": "Todas las Fuentes"
+      "addPlayer": "Agregar Jugador"
     },
     "viewTypeList": {
       "grid": "Vista de Cuadrícula",
@@ -966,7 +959,7 @@
       "gameLogs": "Registros del Juego",
       "help": "Ayuda"
     },
-    "bottomAlert": "Exporta y envía el reporte de error en lugar de una captura de pantalla de esta página para obtener ayuda.",
+    "bottomAlert": "El ZIP contiene el registro del juego y las versiones. Revisa los datos personales antes de compartirlo.",
     "helpUrl": "https://mc.sjtu.cn/sjmcl/en/docs/user-group.html",
     "crashDetails": {
       "title": "Detalles del Error",
@@ -1052,12 +1045,7 @@
   },
   "General": {
     "add": "Agregar",
-    "alert": {
-      "noFullLogin": {
-        "title": "Esta Función No Está Disponible Actualmente",
-        "description": "Por favor inicia sesión con tu cuenta de Microsoft antes de acceder a esta función."
-      }
-    },
+    "alert": {},
     "browse": "Examinar",
     "cancel": "Cancelar",
     "close": "Cerrar",
@@ -1836,7 +1824,6 @@
       "forge": "Forge",
       "fabric": "Fabric",
       "neoforge": "NeoForge",
-      "authlibInjector": "Authlib Injector",
       "github": "GitHub",
       "sjmclapi": "SJMC Launcher API"
     }
@@ -1844,7 +1831,6 @@
   "PlayerMenu": {
     "label": {
       "friends": "Amigos",
-      "manageSkin": "Administrar skin",
       "viewSkin": "Ver skin",
       "delete": "Eliminar",
       "copyUUID": "Copiar UUID"
@@ -2321,10 +2307,8 @@
           "title": "Error al agregar jugador",
           "description": {
             "DUPLICATE": "El jugador ya existe",
-            "FULL_LOGIN_UNAVAILABLE": "Por favor, inicia sesión con tu cuenta de Microsoft antes de acceder a esta función.",
             "NETWORK_ERROR": "No se puede conectar al servidor",
             "PARSE_ERROR": "El servidor devolvió datos en un formato incorrecto",
-            "NOT_FOUND": "El servidor de autenticación no existe",
             "CANCELLED": "Inicio de sesión OAuth cancelado",
             "INVALID": "Unable to verify your Microsoft account or game license. Sign in again.",
             "NO_MINECRAFT_PROFILE": "No se encontró ningún perfil de Minecraft",

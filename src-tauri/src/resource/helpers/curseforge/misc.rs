@@ -25,10 +25,12 @@ lazy_static! {
 }
 
 pub fn is_curseforge_authenticated_url(url: &url::Url) -> bool {
-  matches!(
-    url.host_str(),
-    Some("api.curseforge.com" | "edge.forgecdn.net" | "mediafilez.forgecdn.net")
-  )
+  url.scheme() == "https"
+    && url.port_or_known_default() == Some(443)
+    && matches!(
+      url.host_str(),
+      Some("api.curseforge.com" | "edge.forgecdn.net" | "mediafilez.forgecdn.net")
+    )
 }
 
 pub async fn make_curseforge_request<T, P>(
@@ -50,7 +52,8 @@ where
 
   let mut last_error = ResourceError::NetworkError;
   for candidate in candidates {
-    let is_official = candidate == url;
+    let is_official =
+      url::Url::parse(&candidate).is_ok_and(|u| is_curseforge_authenticated_url(&u));
     if is_official && CURSEFORGE_API_KEY.is_empty() {
       log::debug!("Skipping unauthenticated CurseForge API request");
       continue;
@@ -592,7 +595,6 @@ pub async fn translate_description_curseforge(
 
     let translation_res = client
       .get(&url)
-      .header("x-api-key", CURSEFORGE_API_KEY.as_str())
       .send()
       .await?
       .json::<CurseForgeTranslationRes>()
@@ -604,4 +606,27 @@ pub async fn translate_description_curseforge(
 
   // Only return Ok(None) when translation fails, to avoid blocking major functionality
   Ok(result.ok())
+}
+
+#[cfg(test)]
+mod key_tests {
+  use super::is_curseforge_authenticated_url;
+  #[test]
+  fn restrict_key_to_curseforge_https_targets() {
+    for (target, expected) in [
+      ("https://api.curseforge.com/v1/mods", true),
+      ("https://edge.forgecdn.net/file.jar", true),
+      ("https://mediafilez.forgecdn.net/file.jar", true),
+      ("http://api.curseforge.com/v1/mods", false),
+      ("https://api.curseforge.com:8443/v1/mods", false),
+      ("https://mod.mcimirror.top/curseforge/v1/mods", false),
+      ("https://api.curseforge.com.example.org/", false),
+      ("https://mod.mcimirror.top/translate/curseforge/1", false),
+    ] {
+      assert_eq!(
+        is_curseforge_authenticated_url(&url::Url::parse(target).unwrap()),
+        expected
+      );
+    }
+  }
 }

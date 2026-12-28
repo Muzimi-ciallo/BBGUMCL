@@ -728,6 +728,7 @@ impl DownloadTask {
       };
       let url = url::Url::parse(candidate)
         .map_err(|e| BGUMCLError(format!("Invalid url {}: {}", candidate, e)))?;
+      let authenticated = is_curseforge_authenticated_url(&url);
       let mut request = match range_end {
         Some(end) => client
           .get(url)
@@ -741,7 +742,7 @@ impl DownloadTask {
 
       // add api key header for CurseForge download urls (#1679)
       // ref: https://blog.curseforge.com/introducing-api-key-authentication-for-curseforge-file-downloads
-      if is_curseforge_authenticated_url(&param.src) && !CURSEFORGE_API_KEY.is_empty() {
+      if authenticated && !CURSEFORGE_API_KEY.is_empty() {
         request = request.header("x-api-key", CURSEFORGE_API_KEY.as_str());
       }
 

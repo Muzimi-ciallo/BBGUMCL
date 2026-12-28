@@ -82,14 +82,7 @@
   },
   "AccountsPage": {
     "button": {
-      "addPlayer": "添加角色",
-      "add3rdPartyServer": "添加认证服务器",
-      "sourceHomepage": "访问主页",
-      "deleteServer": "删除此服务器",
-      "importFromOtherLaunchers": "从其他启动器导入"
-    },
-    "playerTypeList": {
-      "all": "全部来源"
+      "addPlayer": "添加角色"
     },
     "viewTypeList": {
       "grid": "网格视图",
@@ -966,7 +959,7 @@
       "gameLogs": "游戏日志",
       "help": "帮助"
     },
-    "bottomAlert": "如需寻求他人帮助，请导出并发送崩溃报告，而非这个窗口的截图",
+    "bottomAlert": "压缩包包含游戏日志和版本信息。分享前请检查是否仍有个人信息。",
     "helpUrl": "https://mc.sjtu.cn/sjmcl/docs/user-group.html",
     "crashDetails": {
       "title": "崩溃信息",
@@ -1052,12 +1045,7 @@
   },
   "General": {
     "add": "添加",
-    "alert": {
-      "noFullLogin": {
-        "title": "当前功能暂不可用",
-        "description": "请先登录微软账户后使用此功能。"
-      }
-    },
+    "alert": {},
     "browse": "浏览",
     "cancel": "取消",
     "close": "关闭",
@@ -1836,7 +1824,6 @@
       "forge": "Forge",
       "fabric": "Fabric",
       "neoforge": "NeoForge",
-      "authlibInjector": "Authlib Injector",
       "github": "GitHub",
       "sjmclapi": "SJMC Launcher API"
     }
@@ -1844,7 +1831,6 @@
   "PlayerMenu": {
     "label": {
       "friends": "好友",
-      "manageSkin": "管理皮肤",
       "viewSkin": "查看皮肤",
       "delete": "删除此角色",
       "copyUUID": "复制 UUID"
@@ -2321,10 +2307,8 @@
           "title": "角色添加失败",
           "description": {
             "DUPLICATE": "角色已存在",
-            "FULL_LOGIN_UNAVAILABLE": "请先登录微软账户后使用此功能。",
             "NETWORK_ERROR": "无法连接至认证服务器",
             "PARSE_ERROR": "服务器返回数据格式错误",
-            "NOT_FOUND": "认证服务器不存在",
             "CANCELLED": "已取消",
             "INVALID": "无法验证 Microsoft 账户或游戏权益，请重新登录。",
             "NO_MINECRAFT_PROFILE": "未找到角色，请确认是否已购买 Minecraft 并创建角色",

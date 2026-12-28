@@ -9,7 +9,7 @@ import { InvokeResponse } from "@/models/response";
 import { responseHandler } from "@/utils/response";
 
 /**
- * Service class for managing accounts, players, and authentication servers.
+ * Service class for managing Microsoft accounts and player profiles.
  */
 export class AccountService {
   /**
@@ -73,7 +73,7 @@ export class AccountService {
   }
 
   /**
-   * REFRESH a player (3rd-party or Microsoft) by player ID.
+   * REFRESH a Microsoft player by player ID.
    * @param {string} playerId - The player ID of the player to be refreshed.
    * @returns {Promise<InvokeResponse<void>>}
    */

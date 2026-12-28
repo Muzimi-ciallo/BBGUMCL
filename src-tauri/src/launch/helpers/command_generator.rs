@@ -1,8 +1,6 @@
 use serde::{self, Deserialize, Serialize};
 use serde_json::Value;
-use shlex::try_quote;
 use sjmcl_types::error::{BGUMCLError, BGUMCLResult};
-use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 
 use std::sync::Mutex;
@@ -516,45 +514,6 @@ pub async fn generate_launch_command(
     class_paths,
     args: cmd,
   })
-}
-
-pub fn export_full_launch_command(
-  class_paths: &[String],
-  args: &[String],
-  java_exec_str: &str,
-) -> String {
-  fn quote_or_raw(s: &'_ str) -> Cow<'_, str> {
-    try_quote(s).unwrap_or(Cow::Borrowed(s))
-  }
-
-  let classpath_str = class_paths.join(get_separator());
-  let java_exec = quote_or_raw(java_exec_str);
-  let mut safe_args = args.to_vec();
-  if let Some(access_token_pos) = args.iter().position(|s| s == "--accessToken")
-    && access_token_pos + 1 < args.len()
-  {
-    // avoid leaking access token in exported files
-    safe_args[access_token_pos + 1] = "***".to_string();
-  }
-  let quoted_args = safe_args
-    .iter()
-    .map(|s| quote_or_raw(s))
-    .collect::<Vec<_>>();
-
-  let java_cmd = std::iter::once(java_exec)
-    .chain(quoted_args)
-    .collect::<Vec<_>>()
-    .join(" ");
-
-  #[cfg(target_os = "windows")]
-  {
-    format!("set CLASSPATH=\"{}\" && {}", classpath_str, java_cmd)
-  }
-
-  #[cfg(not(target_os = "windows"))]
-  {
-    format!("CLASSPATH=\"{}\" {}", classpath_str, java_cmd)
-  }
 }
 
 fn overrides_identity(arg: &str) -> bool {

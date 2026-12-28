@@ -82,14 +82,7 @@
   },
   "AccountsPage": {
     "button": {
-      "addPlayer": "キャラクター追加",
-      "add3rdPartyServer": "認証サーバー追加",
-      "sourceHomepage": "ホームページへ",
-      "deleteServer": "サーバー削除",
-      "importFromOtherLaunchers": "他のランチャーからインポート"
-    },
-    "playerTypeList": {
-      "all": "すべてのソース"
+      "addPlayer": "キャラクター追加"
     },
     "viewTypeList": {
       "grid": "グリッドビュー",
@@ -966,7 +959,7 @@
       "gameLogs": "ゲームログ",
       "help": "サポート"
     },
-    "bottomAlert": "サポートを問い合わせる場合は、「このウィンドウのスクリーンショット」ではなく、クラッシュレポートをエクスポートし、相手に送信してください。",
+    "bottomAlert": "ZIP にはゲームログとバージョン情報が含まれます。共有前に個人情報がないか確認してください。",
     "helpUrl": "https://mc.sjtu.cn/sjmcl/en/docs/user-group.html",
     "crashDetails": {
       "title": "クラッシュ情報",
@@ -1052,12 +1045,7 @@
   },
   "General": {
     "add": "追加",
-    "alert": {
-      "noFullLogin": {
-        "title": "この機能は現在利用できません",
-        "description": "この機能を使用するには、まず Microsoft アカウントでログインしてください。"
-      }
-    },
+    "alert": {},
     "browse": "参照",
     "cancel": "キャンセル",
     "close": "閉じる",
@@ -1836,7 +1824,6 @@
       "forge": "Forge",
       "fabric": "Fabric",
       "neoforge": "NeoForge",
-      "authlibInjector": "Authlib Injector",
       "github": "GitHub",
       "sjmclapi": "SJMC Launcher API"
     }
@@ -1844,7 +1831,6 @@
   "PlayerMenu": {
     "label": {
       "friends": "フレンド",
-      "manageSkin": "スキン管理",
       "viewSkin": "スキンを見る",
       "delete": "キャラクター削除",
       "copyUUID": "UUID コピー"
@@ -2321,10 +2307,8 @@
           "title": "キャラクターの追加に失敗",
           "description": {
             "DUPLICATE": "キャラクターがすでに存在",
-            "FULL_LOGIN_UNAVAILABLE": "この機能を使用するには、まず Microsoft アカウントでログインしてください。",
             "NETWORK_ERROR": "認証サーバーへの接続に失敗",
             "PARSE_ERROR": "サーバー応答データ形式エラー",
-            "NOT_FOUND": "認証サーバーが見つからない",
             "CANCELLED": "キャンセルした",
             "INVALID": "Unable to verify your Microsoft account or game license. Sign in again.",
             "NO_MINECRAFT_PROFILE": "キャラクターが見つかりません。Minecraft を購入済みか確認してください",

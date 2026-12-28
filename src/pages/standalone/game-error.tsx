@@ -145,7 +145,8 @@ const GameErrorPage: React.FC = () => {
     );
 
     const savePath = await save({
-      defaultPath: `minecraft-exported-crash-info-${timestamp}.zip`,
+      filters: [{ name: "ZIP", extensions: ["zip"] }],
+      defaultPath: `BBGUMCL-diagnostics-${timestamp}.zip`,
     });
     if (!savePath || !launchingId) return;
     setIsLoading(true);

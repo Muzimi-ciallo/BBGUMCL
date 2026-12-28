@@ -1,7 +1,6 @@
 export enum AccountServiceError {
   Duplicate = "DUPLICATE",
   Expired = "EXPIRED",
-  FullLoginUnavailable = "FULL_LOGIN_UNAVAILABLE",
   Invalid = "INVALID",
   NotFound = "NOT_FOUND",
   TextureError = "TEXTURE_ERROR",
@@ -83,6 +82,4 @@ export enum LaunchServiceError {
   ChangeWindowTitleFailed = "CHANGE_WINDOW_TITLE_FAILED",
   KillProcessFailed = "KILL_PROCESS_FAILED",
   LaunchingStateNotFound = "LAUNCHING_STATE_NOT_FOUND",
-  AuthlibInjectorNotReady = "AUTHLIB_INJECTOR_NOT_READY",
-  AuthServerNotFound = "AUTH_SERVER_NOT_FOUND",
 }

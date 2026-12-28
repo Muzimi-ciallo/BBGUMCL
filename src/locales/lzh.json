@@ -82,14 +82,7 @@
   },
   "AccountsPage": {
     "button": {
-      "addPlayer": "增戲者",
-      "add3rdPartyServer": "增鑒權伺服器",
-      "sourceHomepage": "詣主葉",
-      "deleteServer": "刪此伺服器",
-      "importFromOtherLaunchers": "自他啟者導入"
-    },
-    "playerTypeList": {
-      "all": "諸源悉覽"
+      "addPlayer": "增戲者"
     },
     "viewTypeList": {
       "grid": "格覽",
@@ -966,7 +959,7 @@
       "gameLogs": "戲誌",
       "help": "助"
     },
-    "bottomAlert": "如需尋求他人助，請錄出並傳送潰報告，而非這個匡的截影",
+    "bottomAlert": "所存有遊戲紀錄及版本，傳予他人前請查有無私隱。",
     "helpUrl": "https://mc.sjtu.cn/sjmcl/docs/user-group.html",
     "crashDetails": {
       "title": "潰資訊",
@@ -1052,12 +1045,7 @@
   },
   "General": {
     "add": "增",
-    "alert": {
-      "noFullLogin": {
-        "title": "是功暫不可用",
-        "description": "請先登微軟戶簿，而後用是功。"
-      }
-    },
+    "alert": {},
     "browse": "覽",
     "cancel": "罷",
     "close": "閉",
@@ -1836,7 +1824,6 @@
       "forge": "鍛",
       "fabric": "緞",
       "neoforge": "新鍛",
-      "authlibInjector": "Authlib Injector",
       "github": "群碼之匯",
       "sjmclapi": "SJMC Launcher API"
     }
@@ -1844,7 +1831,6 @@
   "PlayerMenu": {
     "label": {
       "friends": "友人",
-      "manageSkin": "司外觀",
       "viewSkin": "覽外觀",
       "delete": "刪此戲者",
       "copyUUID": "鈔 UUID"
@@ -2321,10 +2307,8 @@
           "title": "戲者增未成",
           "description": {
             "DUPLICATE": "戲者已存在",
-            "FULL_LOGIN_UNAVAILABLE": "請先登入微軟戶簿後使用此功用。",
             "NETWORK_ERROR": "不能連線至鑒權伺服器",
             "PARSE_ERROR": "伺服器返回資料正規化謬矣",
-            "NOT_FOUND": "鑒權伺服器無",
             "CANCELLED": "已罷",
             "INVALID": "无法验证 Microsoft 账户或游戏权益，请重新登录。",
             "NO_MINECRAFT_PROFILE": "未找到戲者，請確認然否已買 礦藝 並建立戲者",
